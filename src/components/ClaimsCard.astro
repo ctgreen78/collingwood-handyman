@@ -6,13 +6,14 @@ const { heading = 'How a request works' } = Astro.props;
 const items = ['Describe the job and your town', 'Add photos if you have them', 'A local service provider reviews it', 'Talk through scope and a quote'];
 ---
 <div class="cc">
-  <h3 class="cc__h">{heading}</h3>
+  <p class="cc__h">{heading}</p>
   <ul>{items.map((t) => <li><Icon name="check" size={20} stroke={2.5} />{t}</li>)}</ul>
   <a class="cc__phone" href={`tel:${site.phoneHref}`}><Icon name="phone" size={20} stroke={2.25} />{site.phone}</a>
 </div>
 
 <style>
-  .cc__h { font-size: 1.3rem; margin-bottom: 1rem; }
+  /* A card label, not a section heading (a heading here skipped levels after the H1). Styled like an h3. */
+  .cc__h { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0 0 1rem; }
   .cc ul { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.5rem; font-weight: 700; }
   .cc li { display: flex; align-items: center; gap: 0.6rem; }
   .cc li :global(.icon) { flex: none; color: var(--teal); }
