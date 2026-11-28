@@ -7,6 +7,8 @@
 // ============================================================
 
 export const site = {
+  // When the page content was last written or reviewed. Shown in the footer and as dateModified. Change it when content changes.
+  contentUpdated: '2026-11-26',
   name: 'Collingwood Handyman',
   url: 'https://collingwoodhandyman.ca',
 
@@ -118,6 +120,7 @@ export const areas = [
   ['Owen Sound', '/service-areas/owen-sound'],
   ['Wasaga Beach', '/service-areas/wasaga-beach'],
   ['Stayner', '/service-areas/stayner'],
+  ['Midland', '/service-areas/midland'],
   ['Barrie', '/service-areas/barrie'],
   ['Innisfil', '/service-areas/innisfil'],
   ['Orillia', '/service-areas/orillia'],

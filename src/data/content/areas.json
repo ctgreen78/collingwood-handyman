@@ -220,7 +220,8 @@
     ],
     "nearby": [
       "collingwood",
-      "stayner"
+      "stayner",
+      "midland"
     ],
     "formHeading": "Request a quote for your Wasaga Beach project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -279,6 +280,62 @@
       "wasaga-beach"
     ],
     "formHeading": "Request a quote for your Stayner project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
+    "slug": "midland",
+    "name": "Midland",
+    "seoTitle": "Handyman in Midland, ON | Collingwood Handyman",
+    "seoDescription": "Request a quote for cottage care, decks, painting and repairs in Midland, Penetanguishene and Tiny Township. Call 705-795-4009.",
+    "eyebrow": "Midland, Penetanguishene and Tiny",
+    "h1": "Handyman services in&nbsp;Midland.",
+    "sub": "Request repairs, painting or cottage care for a home or cottage in Midland and along the nearby shoreline. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Midland sits on Midland Bay at the south end of Georgian Bay, in north Simcoe County, about an hour east of Collingwood. Nearby Penetanguishene, Tiny Township and Tay Township add shoreline cottages and lakeside homes to the town's older houses and newer subdivisions.",
+      "Common requests include cottage openings and closings, deck and railing repairs, painting and lists of small fixes around the house. Send the list, photos and your address, and say how access works if you are not on site. Midland is farther from Collingwood than most areas on this site, so a service provider confirms coverage for your address before any work is booked. For permits, confirm with the Town of Midland or your township."
+    ],
+    "localHeading": "Common jobs around Midland homes and cottages",
+    "local": [
+      {
+        "title": "Shoreline cottages",
+        "body": "Cottages along the Tiny and Tay shoreline often sit closed through winter. Requests often cover spring openings, fall closings and repairs found along the way."
+      },
+      {
+        "title": "Older homes in town",
+        "body": "Many homes near downtown Midland are decades old. Sticking doors, cracked plaster, worn trim and drafty windows are common requests. Send photos so the service provider can review the scope."
+      },
+      {
+        "title": "Decks, stairs and railings",
+        "body": "Wind off the bay, snow and freeze-thaw cycles loosen boards, posts and railings. Describe what moves or looks soft and send photos. Structural problems may need a contractor or engineer."
+      }
+    ],
+    "popular": [
+      "cottage-maintenance",
+      "cottage-open",
+      "cottage-closing",
+      "deck-repair",
+      "home-repair",
+      "painting"
+    ],
+    "faqs": [
+      {
+        "q": "Are Penetanguishene, Tiny and Tay included?",
+        "a": "Requests are welcome from Midland, Penetanguishene, Tiny Township, Tay Township and nearby communities. A service provider confirms coverage for your address before anything is booked."
+      },
+      {
+        "q": "Can I send a request while I am away from the cottage?",
+        "a": "Yes. Share photos, how the provider can get in, such as a lockbox or a neighbour with a key, and the dates you need the work done. Give a phone number where you can be reached."
+      },
+      {
+        "q": "Can one request cover several small jobs?",
+        "a": "Yes. List every job, add photos and note which room or area each one is in. The service provider reviews the full list and confirms the scope with you."
+      }
+    ],
+    "nearby": [
+      "wasaga-beach",
+      "orillia"
+    ],
+    "formHeading": "Request a quote for your Midland project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   },
   {
@@ -445,7 +502,8 @@
     ],
     "nearby": [
       "oro-medonte",
-      "barrie"
+      "barrie",
+      "midland"
     ],
     "formHeading": "Request a quote for your Orillia project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
