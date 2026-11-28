@@ -221,6 +221,7 @@
     "nearby": [
       "collingwood",
       "stayner",
+      "elmvale",
       "midland"
     ],
     "formHeading": "Request a quote for your Wasaga Beach project.",
@@ -280,6 +281,63 @@
       "wasaga-beach"
     ],
     "formHeading": "Request a quote for your Stayner project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
+    "slug": "elmvale",
+    "name": "Elmvale",
+    "seoTitle": "Handyman in Elmvale, ON | Collingwood Handyman",
+    "seoDescription": "Request a quote for home repairs, fences, decks and seasonal upkeep in Elmvale and Springwater Township. Call 705-795-4009.",
+    "eyebrow": "Elmvale and Springwater",
+    "h1": "Handyman services in&nbsp;Elmvale.",
+    "sub": "Request repairs, fence and deck work or seasonal upkeep for a home or rural property in Elmvale. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Elmvale is a village in Springwater Township, in north Simcoe County, on Highway 92 east of Wasaga Beach. Homes in the village sit alongside newer houses on its edges, with rural properties and farms across the township around it.",
+      "Common requests include fence and gate repairs, deck work, painting, drywall patches and checks before winter. Send the list, photos and your address, and note if the job is on a rural lot or an outbuilding. A service provider reviews the request and confirms the scope before any work is booked. For permits, confirm with the Township of Springwater."
+    ],
+    "localHeading": "Common jobs around Elmvale homes",
+    "local": [
+      {
+        "title": "Rural properties",
+        "body": "Larger lots mean more fence line, gates and sheds to keep up. Describe what is broken or leaning, how far it runs and add photos so the service provider can review the scope."
+      },
+      {
+        "title": "Homes in the village",
+        "body": "Many homes in the village are decades old. Sticking doors, worn trim, cracked drywall and drafty windows are common requests."
+      },
+      {
+        "title": "Winter in north Simcoe",
+        "body": "Snow and freeze-thaw cycles are hard on decks, steps, railings and caulking. Describe what moves, leaks or looks soft and send photos. Structural problems may need a contractor or engineer."
+      }
+    ],
+    "popular": [
+      "home-repair",
+      "fence-repair",
+      "deck-repair",
+      "painting",
+      "property-maintenance",
+      "drywall-repair"
+    ],
+    "faqs": [
+      {
+        "q": "Are rural addresses around Elmvale included?",
+        "a": "Requests are welcome from Elmvale and rural addresses across Springwater Township. A service provider confirms coverage for your address before anything is booked."
+      },
+      {
+        "q": "Can one request cover several small jobs?",
+        "a": "Yes. List every job, add photos and note where on the property each one is. The service provider reviews the full list and confirms the scope with you."
+      },
+      {
+        "q": "Can I request fence or gate repairs on a large lot?",
+        "a": "Yes. Describe the damage, the length of fence involved and the material, and add photos. The service provider reviews the request and confirms the scope with you."
+      }
+    ],
+    "nearby": [
+      "wasaga-beach",
+      "midland",
+      "barrie"
+    ],
+    "formHeading": "Request a quote for your Elmvale project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   },
   {
@@ -447,7 +505,8 @@
     "nearby": [
       "innisfil",
       "oro-medonte",
-      "new-tecumseth"
+      "new-tecumseth",
+      "elmvale"
     ],
     "formHeading": "Request a quote for your Barrie project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
