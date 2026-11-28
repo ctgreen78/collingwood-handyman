@@ -107,10 +107,66 @@
     ],
     "nearby": [
       "collingwood",
-      "wasaga-beach",
-      "stayner"
+      "owen-sound",
+      "wasaga-beach"
     ],
     "formHeading": "Request a quote for your Blue Mountains project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
+    "slug": "owen-sound",
+    "name": "Owen Sound",
+    "seoTitle": "Handyman in Owen Sound, ON | Collingwood Handyman",
+    "seoDescription": "Request a quote for home repairs, painting, decks and seasonal upkeep in Owen Sound, Georgian Bluffs and Meaford. Call 705-795-4009.",
+    "eyebrow": "Owen Sound and Grey County",
+    "h1": "Handyman services in Owen&nbsp;Sound.",
+    "sub": "Request repairs, painting or seasonal upkeep for a home, rental or cottage in Owen Sound. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Owen Sound sits at the south end of Owen Sound Bay on Georgian Bay, in Grey County, about an hour west of Collingwood along Highway 26. The city has many older brick homes, along with newer subdivisions, rentals and cottages in nearby Georgian Bluffs and Meaford.",
+      "Common requests include drywall and trim repairs, painting, deck and railing work and checks before winter. Send the list, photos and your address. Owen Sound is farther from Collingwood than most areas on this site, so a service provider confirms coverage for your address before any work is booked. For permits, confirm with the City of Owen Sound."
+    ],
+    "localHeading": "Common jobs around Owen Sound homes",
+    "local": [
+      {
+        "title": "Older homes",
+        "body": "Many Owen Sound houses are decades old. Plaster cracks, sticking doors, worn trim and drafty windows are common requests. Describe what you see and send photos so the service provider can review the scope."
+      },
+      {
+        "title": "Rentals and multi-unit homes",
+        "body": "Landlords can send one request for turnover repairs, painting and small fixes. Note which units need work, how access works and when tenants are home."
+      },
+      {
+        "title": "Winter on the bay",
+        "body": "Heavy snow and freeze-thaw cycles are hard on decks, steps, railings and eavestroughs. Describe what moves, leaks or looks soft and send photos. Structural problems may need a contractor or engineer."
+      }
+    ],
+    "popular": [
+      "home-repair",
+      "drywall-repair",
+      "painting",
+      "deck-repair",
+      "property-manager-maintenance",
+      "property-maintenance"
+    ],
+    "faqs": [
+      {
+        "q": "Are Georgian Bluffs and Meaford included?",
+        "a": "Requests are welcome from Owen Sound, Georgian Bluffs, Meaford and nearby communities. A service provider confirms coverage for your address before anything is booked."
+      },
+      {
+        "q": "Can I send one request for several small jobs?",
+        "a": "Yes. List every job, add photos and note which room or area each one is in. One full list helps the service provider plan the visit and quote the work together."
+      },
+      {
+        "q": "Can landlords send requests for rental units?",
+        "a": "Yes. Add the unit addresses, how access works and the best contact. The service provider reviews the list and confirms the scope with you."
+      }
+    ],
+    "nearby": [
+      "the-blue-mountains",
+      "collingwood"
+    ],
+    "formHeading": "Request a quote for your Owen Sound project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   },
   {

@@ -115,6 +115,7 @@ export const serviceGroups = [
 export const areas = [
   ['Collingwood', '/service-areas/collingwood'],
   ['The Blue Mountains', '/service-areas/the-blue-mountains'],
+  ['Owen Sound', '/service-areas/owen-sound'],
   ['Wasaga Beach', '/service-areas/wasaga-beach'],
   ['Stayner', '/service-areas/stayner'],
   ['Barrie', '/service-areas/barrie'],
