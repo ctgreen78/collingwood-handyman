@@ -11,6 +11,8 @@ import { site } from '../data/site.js';
 const { title, description, path, indexing = 'index,follow', schemas = [] } = Astro.props;
 const canonical = site.url + (path === '/' ? '/' : path);
 const robots = site.preview ? 'noindex,nofollow' : indexing;
+// Local Nest website lead counter (2026-11-26): counts phone, email and form contacts, no cookies, no visitor details. Hits from test links are refused by Make.
+// Local Nest lead counter v2 (2026-11-27): loader for https://localnest.ca/lt.js (AI tool visits and an optional "How did you hear about us?" question).
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -42,5 +44,6 @@ const robots = site.preview ? 'noindex,nofollow' : indexing;
     <main id="main"><slot /></main>
     <Footer />
     <MobileBar />
+    <script is:inline id="localnest-leads" src="https://localnest.ca/lt.js?v=2" data-c="16" data-u="https://hook.us2.make.com/pcqjyzkv35s5fbfekc1yb9wlvn0pjryu" async></script>
   </body>
 </html>
