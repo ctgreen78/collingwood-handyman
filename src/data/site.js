@@ -121,6 +121,7 @@ export const areas = [
   ['Wasaga Beach', '/service-areas/wasaga-beach'],
   ['Stayner', '/service-areas/stayner'],
   ['Midland', '/service-areas/midland'],
+  ['Penetanguishene', '/service-areas/penetanguishene'],
   ['Barrie', '/service-areas/barrie'],
   ['Innisfil', '/service-areas/innisfil'],
   ['Orillia', '/service-areas/orillia'],
