@@ -2,7 +2,7 @@
 :root {
   --navy: #1e3049;
   --navy-2: #263b57;
-  --teal: #0f7f99;        /* buttons, links (white text passes contrast) */
+  --teal: #0e7790;        /* buttons, links (white text passes contrast). Darkened from #0f7f99 on 2026-11-28 so teal text on cream passes 4.5:1. */
   --teal-dark: #0b6880;
   --teal-bright: #1497b8; /* logo teal, decorative lines and numbers on navy */
   --cream: #f7f4ee;
@@ -80,3 +80,6 @@ p { margin: 0 0 1em; }
   :root { --bar-h: 5.25rem; }
   .wrap { width: min(var(--wrap), 100% - 2.5rem); }
 }
+
+/* 2026-11-28: the footer "Last updated" line sits on navy. Light grey-blue keeps it readable (6:1 contrast). */
+footer.ftr p.ftr__updated { color: #9fb0c4; }
