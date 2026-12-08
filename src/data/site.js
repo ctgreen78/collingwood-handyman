@@ -12,8 +12,8 @@ export const site = {
   name: 'Collingwood Handyman',
   url: 'https://collingwoodhandyman.ca',
 
-  phone: '705-795-4009',
-  phoneHref: '+17057954009',
+  phone: '249-402-7614',
+  phoneHref: '+12494027614',
   email: 'info@collingwoodhandyman.ca',
   region: 'Collingwood · Southern Georgian Bay',
 
