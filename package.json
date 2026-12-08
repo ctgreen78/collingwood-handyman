@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler pages deploy dist --project-name collingwood-handyman --branch main --commit-dirty=true"
+    "deploy": "astro build && wrangler pages deploy dist --project-name collingwood-handyman --branch main --commit-dirty=true && python ../localnest-make/indexnow/indexnow.py ping-host collingwoodhandyman.ca"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

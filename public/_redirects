@@ -1,1 +1,3 @@
+# Local Nest NAP and other checkers read /sitemap.xml; the full page list is sitemap-0.xml (2026-11-28)
+/sitemap.xml /sitemap-0.xml 301
 # Cloudflare Pages redirects. Every live URL keeps its path, so none are needed yet.

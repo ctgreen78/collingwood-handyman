@@ -47,6 +47,7 @@ const year = new Date().getFullYear();
 
   <div class="wrap ftr__credit">
     <p>&copy; {year} {site.name}. Requests are reviewed by a local service provider.</p>
+    <p class="ftr__updated">Last updated {new Date(site.contentUpdated + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
     <p>Website built and managed by <a href="https://certtechweb.com/">certtechweb.com</a></p>
   </div>
 </footer>
@@ -76,4 +77,5 @@ const year = new Date().getFullYear();
     .ftr__top { flex-direction: column; align-items: flex-start; }
     .ftr__cols { grid-template-columns: 1fr; gap: 1.5rem; }
   }
+  .ftr__updated { margin: 0; font-size: 0.85rem; color: var(--muted); }
 </style>

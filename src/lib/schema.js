@@ -34,6 +34,7 @@ export function webPage({ path, title, description }) {
     url, name: title, description,
     isPartOf: { '@id': SITE_ID },
     about: { '@id': ORG_ID },
+    dateModified: site.contentUpdated,
   };
 }
 
