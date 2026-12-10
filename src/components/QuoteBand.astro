@@ -19,7 +19,7 @@ const { heading, sub, service = null, detailsLabel = 'What needs doing?' } = Ast
       </div>
     </div>
 
-    <form class="qf" method="post" action="/api/lead" data-preview={site.formsLive ? 'false' : 'true'} novalidate>
+    <form class="qf" method="post" action="/api/lead" data-ga-lead="own" data-preview={site.formsLive ? 'false' : 'true'} novalidate>
       <input type="hidden" name="source_page" value={Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/'} />
       <div class="qf__hp" aria-hidden="true">
         <label for="qf-company">Company (leave empty)</label>
