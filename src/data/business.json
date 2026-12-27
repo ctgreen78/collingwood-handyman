@@ -1,0 +1,21 @@
+{
+  "type": "Organization",
+  "name": "Collingwood Handyman",
+  "telephone": "+12494027614",
+  "email": "info@collingwoodhandyman.ca",
+  "areaServed": [
+    "Collingwood",
+    "The Blue Mountains",
+    "Owen Sound",
+    "Wasaga Beach",
+    "Stayner",
+    "Elmvale",
+    "Midland",
+    "Penetanguishene",
+    "Barrie",
+    "Innisfil",
+    "Orillia",
+    "New Tecumseth",
+    "Oro-Medonte"
+  ]
+}

@@ -8,7 +8,7 @@ import MobileBar from '../components/MobileBar.astro';
 import Analytics from '../components/Analytics.astro';
 import { site } from '../data/site.js';
 
-const { title, description, path, indexing = 'index,follow', schemas = [] } = Astro.props;
+const { title, description, path, indexing = 'index,follow', schemas = [], dateModified } = Astro.props;
 const canonical = site.url + (path === '/' ? '/' : path);
 const robots = site.preview ? 'noindex,nofollow' : indexing;
 // Local Nest website lead counter (2026-11-26): counts phone, email and form contacts, no cookies, no visitor details. Hits from test links are refused by Make.
@@ -42,7 +42,7 @@ const robots = site.preview ? 'noindex,nofollow' : indexing;
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer updated={dateModified} />
     <MobileBar />
     <script is:inline id="localnest-leads" src="https://localnest.ca/lt.js?v=2" data-c="16" data-u="https://hook.us2.make.com/pcqjyzkv35s5fbfekc1yb9wlvn0pjryu" async></script>
   </body>

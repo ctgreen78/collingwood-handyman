@@ -11,11 +11,12 @@ import { site } from '../data/site.js';
 import { homeHero, serviceImage } from '../data/media.js';
 const howImg = serviceImage('general-repairs');
 import { business, website, webPage } from '../lib/schema.js';
+import seo from '../data/seo.json';
 
 const meta = {
   path: '/',
-  title: 'Handyman in Collingwood, ON | Collingwood Handyman',
-  description: 'Request a quote for home repairs, bathroom renovations, decks, fences and cottage care in Collingwood and nearby towns. Call 249-402-7614 or send the details.',
+  title: seo['/'].seoTitle, // Local Nest jobs may change src/data/seo.json
+  description: seo['/'].seoDescription,
 };
 
 const cards = [

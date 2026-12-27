@@ -1,0 +1,6 @@
+{
+  "_about": "robots.txt rules. Local Nest AI access job keeps search and AI answer bots allowed (2026-12-27). blocked_bots: user agents that get Disallow: /.",
+  "disallow": [],
+  "blocked_bots": [],
+  "sitemap": "/sitemap-index.xml"
+}

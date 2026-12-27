@@ -2,22 +2,24 @@
 // opening hours, founder, AggregateRating or named provider until the real operator's facts are approved.
 // Services use `broker` (the brand arranges the request) rather than `provider`.
 import { site, areas } from '../data/site.js';
+import B from '../data/business.json';
 
 const ORG_ID = `${site.url}/#organization`;
 const SITE_ID = `${site.url}/#website`;
 
 export function business() {
+  // Name, phone, email and towns live in src/data/business.json (Local Nest business schema job, 2026-12-27). Rank and rent: Organization only.
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': ORG_ID,
-    name: site.name,
+    name: B.name,
     url: `${site.url}/`,
     logo: `${site.url}/media/collingwood-handyman-logo.png`,
     image: `${site.url}${site.ogImage}`,
-    telephone: site.phoneHref,
-    email: site.email,
-    areaServed: areas.map(([name]) => ({ '@type': 'City', name: `${name}, ON` })),
+    telephone: B.telephone,
+    email: B.email,
+    areaServed: B.areaServed.map((name) => ({ '@type': 'City', name: `${name}, ON` })),
   };
 }
 
@@ -25,7 +27,7 @@ export function website() {
   return { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: site.name, url: `${site.url}/`, publisher: { '@id': ORG_ID } };
 }
 
-export function webPage({ path, title, description }) {
+export function webPage({ path, title, description, dateModified }) {
   const url = `${site.url}${path === '/' ? '/' : path}`;
   return {
     '@context': 'https://schema.org',
@@ -34,7 +36,7 @@ export function webPage({ path, title, description }) {
     url, name: title, description,
     isPartOf: { '@id': SITE_ID },
     about: { '@id': ORG_ID },
-    dateModified: site.contentUpdated,
+    dateModified: dateModified || site.contentUpdated,
   };
 }
 

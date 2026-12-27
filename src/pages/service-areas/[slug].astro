@@ -1,6 +1,7 @@
 ---
 // Area pages (/service-areas/<slug>), content in src/data/content/areas.json.
 import Layout from '../../layouts/Layout.astro';
+import PageFresh from '../../components/PageFresh.astro';
 import Hero from '../../components/Hero.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import Faq from '../../components/Faq.astro';
@@ -14,13 +15,14 @@ import { business, webPage, breadcrumbs, faqPage } from '../../lib/schema.js';
 export function getStaticPaths() { return areaPages.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
 const { a } = Astro.props;
 const path = `/service-areas/${a.slug}`;
-const meta = { path, title: a.seoTitle, description: a.seoDescription };
+const meta = { path, title: a.seoTitle, description: a.seoDescription, dateModified: a.dateModified };
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Service Areas', href: '/service-areas' }, { name: a.name, href: path }];
 const groupIcon = Object.fromEntries(serviceGroups.flatMap((g) => g.services.map(([, h]) => [h.split('/').pop(), g.icon])));
 const popular = a.popular.map((slug) => ({ slug, s: serviceBySlug[slug] })).filter((p) => p.s);
 ---
 <Layout {...meta} schemas={[business(), webPage(meta), breadcrumbs(crumbs), faqPage(a.faqs)]}>
   <Hero crumbs={crumbs} eyebrow={a.eyebrow} title={a.h1} sub={a.sub} panel={{ icon: 'map-pin', heading: `Requests in ${a.name.split(' (')[0]}` }} />
+  <PageFresh entry={a} />
   <TrustStrip />
 
   <section class="section intro">

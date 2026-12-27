@@ -1,6 +1,7 @@
 ---
 // Service page template, mockup A "Bathroom service", driven by one object in content/services.json.
 import Layout from '../layouts/Layout.astro';
+import PageFresh from './PageFresh.astro';
 import Hero from './Hero.astro';
 import TrustStrip from './TrustStrip.astro';
 import Steps from './Steps.astro';
@@ -14,7 +15,7 @@ import { webPage, breadcrumbs, service as serviceSchema, faqPage, business } fro
 
 const { s } = Astro.props;
 const path = `/services/${s.slug}`;
-const meta = { path, title: s.seoTitle, description: s.seoDescription };
+const meta = { path, title: s.seoTitle, description: s.seoDescription, dateModified: s.dateModified };
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
@@ -28,6 +29,7 @@ const faqId = 'faq-' + s.faqsHeading.toLowerCase().replace(/[^a-z0-9]+/g, '-').r
 ---
 <Layout {...meta} schemas={[business(), webPage(meta), breadcrumbs(crumbs), serviceSchema({ name: s.name, path, description: s.seoDescription }), faqPage(s.faqs)]}>
   <Hero crumbs={crumbs} eyebrow={s.tagline ? null : s.eyebrow} title={s.h1} tagline={s.tagline} sub={s.sub} image={hero?.src} imageAlt={hero?.alt} panel={{ icon: cardIcon }} />
+  <PageFresh entry={s} />
 
   <TrustStrip desktopOnly />
 

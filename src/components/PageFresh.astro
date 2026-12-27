@@ -1,0 +1,21 @@
+---
+// Local Nest fix jobs (2026-12-27): the page's short answer (entry.aiBlock.answer, AI-ready block job) and its own
+// "Last updated" date (entry.dateModified, page age and refresh jobs). Renders nothing until a job sets them.
+const { entry, showDate = false } = Astro.props;
+const answer = entry?.aiBlock?.answer;
+const d = showDate ? entry?.dateModified : null;
+const fmt = (x) => new Date(x + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+{(answer || d) && (
+  <section class="lnfresh">
+    <div class="wrap">
+      {answer && <p class="lnfresh__answer" data-localnest-ai="answer">{answer}</p>}
+      {d && <p class="lnfresh__updated">Last updated <time datetime={d}>{fmt(d)}</time></p>}
+    </div>
+  </section>
+)}
+<style>
+  .lnfresh { padding: clamp(1.5rem, 3vw, 2.25rem) 0 0; }
+  .lnfresh__answer { margin: 0; max-width: 46rem; font-size: 1.08rem; line-height: 1.6; }
+  .lnfresh__updated { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--muted, #5b6472); }
+</style>
