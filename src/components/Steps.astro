@@ -25,14 +25,17 @@ const { steps = [], compact = false, vertical = false } = Astro.props;
   .steps--compact .steps__n { font-size: 2rem; }
   .steps--compact li { padding-inline: 1rem; }
   .steps--compact li:first-child { padding-left: 0; }
-  .steps--v { grid-template-columns: 1fr; gap: 1.6rem; }
+  .steps--v { grid-template-columns: 1fr; gap: 1.4rem; max-width: 52rem; }
   .steps--v li { padding: 0; gap: 1.5rem; align-items: flex-start; }
   .steps--v li + li { border-left: 0; }
-  .steps--v .steps__n { flex: 0 0 3.25rem; padding-right: 1.25rem; border-right: 2px solid var(--navy); font-size: 2rem; color: var(--teal-bright); }
+  .steps--v .steps__n { flex: 0 0 4.25rem; padding-right: 1.25rem; font-variant-numeric: tabular-nums; border-right: 2px solid var(--teal-bright); font-size: 2rem; color: var(--teal); align-self: stretch; }
   .steps--v h3 { font-size: 1.15rem; }
   @media (max-width: 760px) {
     .steps { grid-template-columns: 1fr; gap: 1.25rem; }
     .steps li { padding: 0; }
     .steps li + li { border-left: 0; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+    .steps--v li { gap: 1rem; }
+    .steps--v li + li { border-top: 0; padding-top: 0; }
+    .steps--v .steps__n { flex-basis: 3.1rem; padding-right: 0.75rem; font-size: 1.6rem; }
   }
 </style>

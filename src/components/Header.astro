@@ -40,7 +40,7 @@ import { site, nav, serviceGroups, areas } from '../data/site.js';
 
     <div class="hdr__actions">
       <a class="hdr__phone" href={`tel:${site.phoneHref}`}><Icon name="phone" size={18} stroke={2.25} />{site.phone}</a>
-      <a class="btn btn--navy hdr__quote" href="#quote">Request a Quote</a>
+      <a class="btn btn--quote hdr__quote" href="#quote">Request a Quote</a>
     </div>
 
     <button class="burger" type="button" aria-expanded="false" aria-controls="mnav">
@@ -109,7 +109,7 @@ import { site, nav, serviceGroups, areas } from '../data/site.js';
   .hdr__in { display: flex; align-items: center; gap: 2rem; min-height: 5rem; }
   .hdr__logo { flex: none; display: block; width: 210px; padding-right: 1.75rem; border-right: 1px solid var(--line-cool); }
   .nav { display: flex; align-items: center; gap: 2rem; }
-  .nav__link, .dd summary { font-weight: 700; font-size: 0.95rem; text-decoration: none; padding-block: 0.5rem; }
+  .nav__link, .dd summary { font-weight: 700; font-size: 0.95rem; text-decoration: none; padding-block: 0.65rem; }
   .nav__link:hover, .dd summary:hover { color: var(--teal); }
   .dd { position: relative; }
   .dd summary { list-style: none; display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
@@ -148,6 +148,7 @@ import { site, nav, serviceGroups, areas } from '../data/site.js';
     .nav, .hdr__actions { display: none; }
     .burger { display: grid; place-items: center; }
     .hdr__logo { width: 180px; padding-right: 0; border-right: 0; }
+    .hdr__in { min-height: 4.25rem; }
   }
   @media (min-width: 1141px) { .mnav { display: none; } }
 </style>
