@@ -1,6 +1,5 @@
 ---
 // Service page template, mockup A "Bathroom service", driven by one object in content/services.json.
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Hero from './Hero.astro';
 import TrustStrip from './TrustStrip.astro';
@@ -9,7 +8,7 @@ import Faq from './Faq.astro';
 import TownsBand from './TownsBand.astro';
 import QuoteBand from './QuoteBand.astro';
 import Icon from './Icon.astro';
-import ClaimsCard from './ClaimsCard.astro';
+import { site } from '../data/site.js';
 import { serviceImage } from '../data/media.js';
 import { webPage, breadcrumbs, service as serviceSchema, faqPage, business } from '../lib/schema.js';
 
@@ -24,13 +23,13 @@ const crumbs = [
 // Hero: the page's illustrative image (same set as Wasaga). Without one, the request panel shows.
 const hero = serviceImage(s.slug);
 const cardIcon = s.cards?.[0]?.icon ?? 'wrench';
-// Process photo is optional. Without one, the steps sit beside the request card.
-const proc = null;
+// Same id the Faq component builds from its title.
+const faqId = 'faq-' + s.faqsHeading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 ---
 <Layout {...meta} schemas={[business(), webPage(meta), breadcrumbs(crumbs), serviceSchema({ name: s.name, path, description: s.seoDescription }), faqPage(s.faqs)]}>
-  <Hero crumbs={crumbs} eyebrow={s.eyebrow} title={s.h1} sub={s.sub} image={hero?.src} imageAlt={hero?.alt} shape="portrait" panel={{ icon: cardIcon }} />
+  <Hero crumbs={crumbs} eyebrow={s.tagline ? null : s.eyebrow} title={s.h1} tagline={s.tagline} sub={s.sub} image={hero?.src} imageAlt={hero?.alt} panel={{ icon: cardIcon }} />
 
-  <TrustStrip />
+  <TrustStrip desktopOnly />
 
   <section class="section section--cream cards" aria-labelledby="cards-h">
     <div class="wrap">
@@ -42,7 +41,7 @@ const proc = null;
             <a class="cards__card" href="#quote" data-prefill={c.title}>
               <span class="cards__icon"><Icon name={c.icon} size={46} stroke={1.4} /></span>
               <span class="cards__txt"><strong>{c.title}</strong><span>{c.body}</span></span>
-              <Icon name="arrow-right" size={20} stroke={2.25} class="cards__arrow" />
+              <span class="cards__go"><span>Request this service</span><Icon name="arrow-right" size={20} stroke={2.25} class="cards__arrow" /></span>
             </a>
           </li>
         ))}
@@ -52,33 +51,27 @@ const proc = null;
   </section>
 
   <section class="section proc" aria-labelledby="proc-h">
-    <div class:list={['wrap proc__in', { 'proc__in--photo': proc }]}>
-      {proc && (
-        <figure class="proc__media">
-          <Image src={proc.src} alt={proc.alt} width={720} height={720} fit="cover" quality={72} widths={[480, 720]} sizes="(max-width: 860px) 100vw, 45vw" />
-        </figure>
-      )}
-      <div>
-        <h2 id="proc-h" class="proc__h">{s.processHeading}</h2>
-        <Steps steps={s.steps} vertical />
-      </div>
-      <div class="proc__quote">
-        <ClaimsCard />
-      </div>
+    <div class="wrap">
+      <h2 id="proc-h" class="proc__h">{s.processHeading}</h2>
+      <Steps steps={s.steps} vertical />
+      <p class="proc__more">Include your town, and add photos if you have them. The service provider talks through scope and a quote with you. Prefer to call? <a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+      <a class="text-link proc__faq" href={`#${faqId}`}>{s.name.replace(/^./, (c) => c.toUpperCase())} questions <Icon name="arrow-right" size={18} stroke={2.25} /></a>
     </div>
   </section>
 
   {s.detailHeading && (
     <section class="section detail" aria-labelledby="detail-h">
-      <div class="wrap detail__in">
-        <h2 id="detail-h">{s.detailHeading}</h2>
-        <div>{s.detailBody.map((p) => <p>{p}</p>)}</div>
+      <div class="wrap">
+        <div class="editorial">
+          <h2 id="detail-h" class="editorial__h">{s.detailHeading}</h2>
+          <div class="editorial__body">{s.detailBody.map((p) => <p>{p}</p>)}</div>
+        </div>
       </div>
     </section>
   )}
 
   <div class="section--cream faq-wrap">
-    <Faq title={s.faqsHeading} faqs={s.faqs} openFirst={false} />
+    <Faq title={s.faqsHeading} faqs={s.faqs} openFirst />
   </div>
 
   <section class="section related" aria-labelledby="rel-h">
@@ -95,39 +88,37 @@ const proc = null;
 
   <TownsBand heading={s.bandHeading} towns={false} />
 
-  <QuoteBand heading={s.formHeading} sub={s.formSub} service={s.name} />
+  <QuoteBand heading={s.formHeading} sub={s.formSub} service={s.name} detailsHint={s.detailsHint} />
 </Layout>
 
 <style>
+  .cards { padding-block: clamp(2.25rem, 4vw, 3.25rem); }
   .cards h2 { margin-bottom: 0.75rem; }
   .cards__intro { max-width: 44rem; margin: 0 auto 2rem; color: var(--muted); }
-  .cards__grid { list-style: none; padding: 0; margin: 0 auto; max-width: 64rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .cards__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .cards__card {
-    position: relative; display: flex; gap: 1.5rem; align-items: flex-start; height: 100%;
-    padding: 1.5rem 3rem 1.5rem 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    position: relative; display: grid; grid-template: auto 1fr / auto 1fr; gap: 0.75rem 1.5rem; height: 100%;
+    padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
     text-decoration: none; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
   }
   .cards__card:hover { transform: translateY(-3px); border-color: var(--teal-bright); }
-  .cards__icon { flex: none; color: var(--teal); }
-  .cards__txt { display: grid; gap: 0.35rem; }
+  .cards__icon { color: var(--teal); }
+  .cards__txt { display: grid; gap: 0.35rem; align-content: start; }
   .cards__txt strong { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; }
   .cards__txt span { font-size: 0.95rem; color: var(--muted); }
-  .cards__card :global(.cards__arrow) { position: absolute; right: 1.25rem; bottom: 1.25rem; color: var(--teal); transition: transform 0.2s ease; }
+  .cards__go { grid-column: 2; align-self: end; display: flex; align-items: center; gap: 0.45rem; color: var(--teal); font-weight: 800; font-size: 0.95rem; }
+  .cards__card :global(.cards__arrow) { flex: none; transition: transform 0.2s ease; }
   .cards__card:hover :global(.cards__arrow) { transform: translateX(4px); }
   .cards__note { margin: 1.5rem 0 0; font-size: 0.92rem; font-style: italic; color: var(--muted); }
 
-  .proc__in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
-  .proc__in--photo { grid-template-columns: 1fr 1fr; }
-  .proc__in--photo .proc__quote { grid-column: 1 / -1; max-width: 36rem; }
-  .proc__media { margin: 0; }
-  .proc__media img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); }
-  .proc__h { font-size: clamp(2rem, 3.6vw, 2.75rem); max-width: 14ch; margin-bottom: 2rem; }
-  .proc__quote { padding: 2rem 2rem 1.75rem; background: var(--cream); border-radius: var(--radius-lg); }
+  .proc { padding-block: clamp(2.25rem, 4.5vw, 3.5rem); }
+  .proc__h { font-size: clamp(1.7rem, 3.3vw, 2.5rem); margin-bottom: 1.75rem; }
+  .proc__more { margin: 1.75rem 0 0; max-width: 46rem; color: var(--muted); }
+  .proc__more a { color: var(--teal); font-weight: 800; white-space: nowrap; }
+  .proc__faq { display: none; }
 
   .detail { padding-top: 0; }
-  .detail__in { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
-  .detail h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); max-width: 16ch; }
-  .detail p { color: var(--muted); }
+  .detail .wrap { padding-top: clamp(2.25rem, 4.5vw, 3.25rem); border-top: 1px solid var(--line); }
   .faq-wrap { background: var(--cream); }
   .faq-wrap :global(.faq__head) { text-align: center; }
   .faq-wrap :global(.faq__in) { max-width: 52rem; }
@@ -140,8 +131,19 @@ const proc = null;
   .related__grid a:hover span { color: var(--teal); text-decoration: underline; }
 
   @media (max-width: 860px) {
-    .cards__grid { grid-template-columns: 1fr; }
-    .proc__in, .proc__in--photo, .detail__in { grid-template-columns: 1fr; gap: 2rem; }
+    .cards { padding-block: 1.25rem 2rem; }
+    .cards h2, .cards__intro { text-align: left; }
+    .cards h2 { margin-bottom: 0.4rem; font-size: 1.6rem; }
+    .cards__intro { font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; }
+    .cards__grid { grid-template-columns: 1fr; gap: 0.6rem; }
+    .cards__card { grid-template: auto / auto 1fr auto; gap: 1rem; padding: 0.85rem 1rem; align-items: center; }
+    .cards__icon :global(.icon) { display: block; width: 36px; height: 36px; }
+    .cards__txt { gap: 0.15rem; }
+    .cards__txt strong { font-size: 1.1rem; }
+    .cards__txt span { font-size: 0.9rem; line-height: 1.4; }
+    .cards__go { grid-column: 3; align-self: center; }
+    .cards__go > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .proc__faq { display: inline-flex; min-height: 2.75rem; margin-top: 0.75rem; }
     .related__grid { grid-template-columns: 1fr; gap: 0.5rem; }
     .related__grid li + li { border-left: 0; border-top: 1px solid var(--line-cool); }
     .related__grid a { justify-content: flex-start; padding: 0.9rem 0; }

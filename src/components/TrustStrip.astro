@@ -1,8 +1,10 @@
 ---
 // White strip under the hero: plain facts about the enquiry service. No credentials or claims.
+// desktopOnly: left out on narrow screens, where the photo and the first services come straight after the intro.
+const { desktopOnly = false } = Astro.props;
 const items = ['Homes, cottages & rentals', 'Collingwood & nearby towns', 'Call or send the details', 'Free to send a request'];
 ---
-<section class="trust" aria-label="About this service">
+<section class:list={['trust', { 'trust--desktop': desktopOnly }]} aria-label="About this service">
   <ul class="wrap trust__in">{items.map((t) => <li>{t}</li>)}</ul>
 </section>
 
@@ -15,5 +17,6 @@ const items = ['Homes, cottages & rentals', 'Collingwood & nearby towns', 'Call 
     .trust__in { grid-template-columns: 1fr 1fr; row-gap: 0.9rem; padding-block: 1.1rem; }
     .trust li { font-size: 0.92rem; }
     .trust li:nth-child(3) { border-left: 0; }
+    .trust--desktop { display: none; }
   }
 </style>

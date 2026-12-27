@@ -23,6 +23,8 @@ export const site = {
   formsLive: true,
   turnstileSiteKey: null,
   showImageCaptions: false,
+  // Short label on the hero and "How a request works" photos (design refinements, 2026-12-26). Set to null to hide it.
+  imageLabel: 'Illustrative image',
   formDisclosure: 'Your details will be shared with a local service provider to respond to your enquiry.',
 
   // Google Analytics on the current site. Add at launch, not on the test link.

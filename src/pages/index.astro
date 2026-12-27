@@ -7,6 +7,7 @@ import TrustStrip from '../components/TrustStrip.astro';
 import TownsBand from '../components/TownsBand.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
 import { homeHero, serviceImage } from '../data/media.js';
 const howImg = serviceImage('general-repairs');
 import { business, website, webPage } from '../lib/schema.js';
@@ -31,9 +32,8 @@ const steps = [
 ---
 <Layout {...meta} schemas={[business(), website(), webPage(meta)]}>
   <Hero
-    headingIs="eyebrow"
-    eyebrow="Handyman in Collingwood & surrounding communities"
-    title="A helping hand. A home well cared&nbsp;for."
+    title="Handyman services in&nbsp;Collingwood."
+    tagline="A helping hand. A home well cared for."
     sub="Request a quote for home repairs, renovations and cottage care. A local service provider reviews every request."
     secondary="services"
     image={homeHero.src}
@@ -41,7 +41,7 @@ const steps = [
     focus="center"
   />
 
-  <TrustStrip />
+  <TrustStrip desktopOnly />
 
   <section class="section section--cream help" aria-labelledby="help-h">
     <div class="wrap">
@@ -50,10 +50,8 @@ const steps = [
         {cards.map((c, i) => (
           <li>
             <a class="help__card" href={c.href}>
-              <span class="help__top">
-                <span class="help__n">{String(i + 1).padStart(2, '0')}</span>
-                <Icon name={c.icon} size={40} stroke={1.5} />
-              </span>
+              <span class="help__n">{String(i + 1).padStart(2, '0')}</span>
+              <Icon name={c.icon} size={40} stroke={1.5} class="help__icon" />
               <strong>{c.title}</strong>
               <span class="help__body">{c.body}</span>
               <Icon name="arrow-right" size={20} stroke={2.25} class="help__arrow" />
@@ -61,7 +59,7 @@ const steps = [
           </li>
         ))}
       </ol>
-      <div class="center"><a class="btn btn--quote" href="/services">View All Services</a></div>
+      <div class="help__all"><a class="btn btn--quote" href="/services">View All Services<Icon name="arrow-right" size={18} stroke={2.25} class="help__all-arrow" /></a></div>
     </div>
   </section>
 
@@ -69,6 +67,7 @@ const steps = [
     <div class="wrap how__in">
       <figure class="how__media">
         <Image src={howImg.src} alt={howImg.alt} width={720} height={620} fit="cover" position="center" quality={72} widths={[480, 720]} sizes="(max-width: 860px) 100vw, 45vw" />
+        {site.imageLabel && <figcaption class="img-label">{site.imageLabel}</figcaption>}
       </figure>
       <div class="how__copy">
         <h2 id="how-h" class="how__h">How a request works.</h2>
@@ -82,61 +81,68 @@ const steps = [
   </section>
 
   <section class="section more" aria-labelledby="more-h">
-    <div class="wrap more__in">
-      <h2 id="more-h">Handyman services in Collingwood and nearby towns</h2>
-      <p>Requests on this site cover most jobs around a home or cottage. That includes <a href="/services/home-repair">home repair</a>, <a href="/services/drywall-repair">drywall repair</a>, <a href="/services/carpentry">carpentry</a>, <a href="/services/deck-repair">deck repair</a>, <a href="/services/fence-repair">fence repair</a>, <a href="/services/painting">painting</a>, <a href="/services/flooring">flooring</a> and <a href="/services/tiling">tiling</a>. Larger projects include a <a href="/services/bathroom-renovation">bathroom renovation</a>, a <a href="/services/kitchen-remodel">kitchen renovation</a> or a <a href="/services/basement-renovation">basement renovation</a>. For a project with several trades, see the <a href="/services/general-contractor">general contractor</a> page.</p>
-      <p>Cottage owners can ask about <a href="/services/cottage-open">cottage opening</a>, <a href="/services/cottage-closing">cottage closing</a> and <a href="/services/cottage-maintenance">cottage maintenance</a>. Landlords and property managers can ask about <a href="/services/property-maintenance">property maintenance</a> and <a href="/services/tenant-placement">tenant placement prep</a>.</p>
-      <p>Requests come from Collingwood, <a href="/service-areas/the-blue-mountains">The Blue Mountains</a>, <a href="/service-areas/wasaga-beach">Wasaga Beach</a>, <a href="/service-areas/stayner">Stayner</a>, <a href="/service-areas/owen-sound">Owen Sound</a> and other towns on the <a href="/service-areas">service areas</a> page. The service provider confirms coverage for your address when they review the request.</p>
-      <p>To get a clear first conversation, include your town or postcode, what needs doing, the rough size of the job and photos if you have them.</p>
+    <div class="wrap editorial">
+      <h2 id="more-h" class="editorial__h">Handyman services in Collingwood and nearby towns</h2>
+      <div class="editorial__body">
+        <p>Requests on this site cover most jobs around a home or cottage. That includes <a href="/services/home-repair">home repair</a>, <a href="/services/drywall-repair">drywall repair</a>, <a href="/services/carpentry">carpentry</a>, <a href="/services/deck-repair">deck repair</a>, <a href="/services/fence-repair">fence repair</a>, <a href="/services/painting">painting</a>, <a href="/services/flooring">flooring</a> and <a href="/services/tiling">tiling</a>. Larger projects include a <a href="/services/bathroom-renovation">bathroom renovation</a>, a <a href="/services/kitchen-remodel">kitchen renovation</a> or a <a href="/services/basement-renovation">basement renovation</a>. For a project with several trades, see the <a href="/services/general-contractor">general contractor</a> page.</p>
+        <p>Cottage owners can ask about <a href="/services/cottage-open">cottage opening</a>, <a href="/services/cottage-closing">cottage closing</a> and <a href="/services/cottage-maintenance">cottage maintenance</a>. Landlords and property managers can ask about <a href="/services/property-maintenance">property maintenance</a> and <a href="/services/tenant-placement">tenant placement prep</a>.</p>
+        <p>Requests come from Collingwood, <a href="/service-areas/the-blue-mountains">The Blue Mountains</a>, <a href="/service-areas/wasaga-beach">Wasaga Beach</a>, <a href="/service-areas/stayner">Stayner</a>, <a href="/service-areas/owen-sound">Owen Sound</a> and other towns on the <a href="/service-areas">service areas</a> page. The service provider confirms coverage for your address when they review the request.</p>
+        <p>To get a clear first conversation, include your town or postcode, what needs doing, the rough size of the job and photos if you have them.</p>
+      </div>
     </div>
   </section>
 
   <TownsBand heading="Here for your home. And your place away from&nbsp;home." />
 
-  <QuoteBand heading="Let’s talk about your project." sub="Describe what needs doing and where. A local service provider will review your request." />
+  <QuoteBand heading="Let’s talk about your project." sub="Describe what needs doing and where. A local service provider will review your request." detailsHint="Describe the jobs and any access notes." />
 </Layout>
 
 <style>
-  .more__in { max-width: 46rem; }
-  .more h2 { margin-bottom: 1rem; }
-  .more p { margin: 0 0 1rem; }
-  .help h2 { margin-bottom: 2rem; }
-  .help__grid { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .more { padding-top: 0; }
+  .help { padding-block: clamp(2.25rem, 4vw, 3.25rem); }
+  .help h2 { margin-bottom: 1.75rem; }
+  .help__grid { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
   .help__card {
-    position: relative; display: grid; gap: 0.6rem; align-content: start; height: 100%;
-    padding: 1.5rem 1.4rem 3rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    position: relative; display: grid; gap: 0.35rem; align-content: start; height: 100%;
+    padding: 1.4rem 4.75rem 1.5rem 1.6rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
     text-decoration: none; box-shadow: var(--shadow); transition: transform 0.2s ease, border-color 0.2s ease;
   }
   .help__card:hover { transform: translateY(-3px); border-color: var(--teal-bright); }
-  .help__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; color: var(--teal); }
-  .help__n { font-size: 1.9rem; font-weight: 800; color: var(--teal-bright); letter-spacing: -0.02em; }
+  .help__card :global(.help__icon) { position: absolute; right: 1.5rem; top: 1.4rem; color: var(--teal); }
+  .help__n { font-size: 1.7rem; font-weight: 800; line-height: 1.1; color: var(--teal); letter-spacing: -0.02em; }
   .help__card strong { font-weight: 800; font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.02em; }
   .help__body { font-size: 0.95rem; color: var(--muted); }
-  .help__card :global(.help__arrow) { position: absolute; right: 1.25rem; bottom: 1.1rem; color: var(--teal); transition: transform 0.2s ease; }
+  .help__card :global(.help__arrow) { position: absolute; right: 1.6rem; bottom: 1.4rem; color: var(--teal); transition: transform 0.2s ease; }
   .help__card:hover :global(.help__arrow) { transform: translateX(4px); }
+  .help__all { text-align: center; }
+  .help__all :global(.help__all-arrow) { display: none; }
 
-  .how { position: relative; overflow: hidden; }
   .how__in { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-  .how__media { margin: 0; }
-  .how__media img { width: 100%; aspect-ratio: 7 / 6; object-fit: cover; border-radius: var(--radius-lg); }
-  .how__copy { position: relative; }
-  .how__copy::before {
-    content: ''; position: absolute; right: -4rem; top: -3rem; width: 16rem; height: 16rem; opacity: 0.06; pointer-events: none;
-    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e3049' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9'/%3E%3Cpath d='m18 15 4-4'/%3E%3Cpath d='m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5'/%3E%3C/svg%3E");
-  }
-  .how__h { font-size: clamp(2.1rem, 4vw, 3rem); max-width: 12ch; margin-bottom: 1rem; }
+  .how__media { position: relative; margin: 0; }
+  .how__media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); }
+  .how__media .img-label { right: auto; left: 0.9rem; }
+  .how__h { font-size: clamp(1.9rem, 3.8vw, 2.9rem); max-width: 12ch; margin-bottom: 1rem; }
   .how .lede { margin-bottom: 1rem; }
   .how__list { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.4rem; font-weight: 700; }
   .how__list li { display: flex; align-items: center; gap: 0.6rem; }
   .how__list :global(.icon) { color: var(--teal); flex: none; }
 
-
-  @media (max-width: 1000px) { .help__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) {
     .how__in { grid-template-columns: 1fr; gap: 2rem; }
     .how__h { max-width: none; }
   }
-  @media (max-width: 560px) {
-    .help__grid { grid-template-columns: 1fr; }
+  @media (max-width: 700px) {
+    .help { padding-block: 1rem 2rem; }
+    .help h2 { text-align: left; margin-bottom: 0.6rem; font-size: 1.6rem; }
+    .help__grid { grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .help__card { grid-template-columns: auto 1fr; align-items: baseline; gap: 0.1rem 0.5rem; padding: 0.6rem 3.75rem 0.65rem 0.9rem; }
+    .help__n { font-size: 1.1rem; }
+    .help__card strong { font-size: 1.1rem; }
+    .help__body { grid-column: 1 / -1; font-size: 0.9rem; line-height: 1.35; }
+    .help__card :global(.help__icon) { width: 28px; height: 28px; right: 1rem; top: 0.6rem; }
+    .help__card :global(.help__arrow) { right: 1.25rem; bottom: 0.65rem; }
+    .help__all { text-align: left; }
+    .help__all .btn { min-height: 2.75rem; padding: 0.4rem 0; background: none; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
+    .help__all :global(.help__all-arrow) { display: inline; }
   }
 </style>

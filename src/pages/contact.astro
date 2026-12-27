@@ -33,11 +33,11 @@ const rows = [
   .ct__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
   .ct__list li { display: flex; gap: 1rem; align-items: flex-start; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
   .ct__list :global(.icon) { flex: none; color: var(--teal); margin-top: 0.15rem; }
-  .ct__list li > span { display: grid; gap: 0.15rem; }
+  .ct__list li > span { display: grid; gap: 0.15rem; min-width: 0; overflow-wrap: anywhere; }
   .ct__list strong { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .ct__list a, .ct__list li > span > span { font-size: 1.15rem; font-weight: 700; }
   .ct__list a { color: var(--teal); text-decoration: none; }
   .ct__list a:hover { text-decoration: underline; }
   .ct__card { padding: 2rem; background: var(--cream); border-radius: var(--radius-lg); }
-  @media (max-width: 860px) { .ct { grid-template-columns: 1fr; gap: 2rem; } }
+  @media (max-width: 860px) { .ct { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
 </style>
