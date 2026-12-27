@@ -1,0 +1,21 @@
+---
+// Local Nest listing page boost (2026-12-27): one extra section per page from src/data/sections.json, keyed by the page
+// path ("/" for home, no trailing slash or .html). Value {heading, paras, items}. Renders nothing for a page without one.
+import sections from '../data/sections.json';
+const key = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
+const s = sections[key];
+const ok = !!(s && typeof s === 'object' && s.heading);
+const paras = ok && Array.isArray(s.paras) ? s.paras.map(String) : [];
+const items = ok && Array.isArray(s.items) ? s.items.map(String) : [];
+---
+{ok && (
+  <section class="section" data-localnest-boost="section">
+    <div class="wrap">
+      <div style="max-width: 46rem">
+        <h2>{s.heading}</h2>
+        {paras.map((t) => <p>{t}</p>)}
+        {items.length > 0 && <ul>{items.map((t) => <li>{t}</li>)}</ul>}
+      </div>
+    </div>
+  </section>
+)}
