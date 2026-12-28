@@ -114,8 +114,8 @@ export const serviceGroups = [
   },
 ];
 
-// Area pages on the live site. Angus and Cottage Country are named on the live home page
-// but have no page yet (decide in the full rollout). Elmvale page added 2026-11-28.
+// Area pages on the live site. Cottage Country is named on the live home page
+// but has no page yet (decide in the full rollout). Elmvale page added 2026-11-28.
 export const areas = [
   ['Collingwood', '/service-areas/collingwood'],
   ['The Blue Mountains', '/service-areas/the-blue-mountains'],
@@ -128,6 +128,7 @@ export const areas = [
   ['Midland', '/service-areas/midland'],
   ['Penetanguishene', '/service-areas/penetanguishene'],
   ['Barrie', '/service-areas/barrie'],
+  ['Angus', '/service-areas/angus'],
   ['Innisfil', '/service-areas/innisfil'],
   ['Orillia', '/service-areas/orillia'],
   ['New Tecumseth', '/service-areas/new-tecumseth'],

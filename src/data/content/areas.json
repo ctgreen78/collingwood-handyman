@@ -396,7 +396,8 @@
     "nearby": [
       "stayner",
       "collingwood",
-      "wasaga-beach"
+      "wasaga-beach",
+      "angus"
     ],
     "formHeading": "Request a quote for your Creemore project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -622,11 +623,69 @@
     ],
     "nearby": [
       "innisfil",
+      "angus",
       "oro-medonte",
       "new-tecumseth",
       "elmvale"
     ],
     "formHeading": "Request a quote for your Barrie project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
+    "slug": "angus",
+    "name": "Angus",
+    "seoTitle": "Handyman in Angus, ON | Collingwood Handyman",
+    "seoDescription": "Request a quote for drywall, painting, fences, basements and moving-day repairs in Angus and Essa Township. Call 249-402-7614.",
+    "eyebrow": "Angus and Essa Township",
+    "h1": "Handyman services in Angus.",
+    "sub": "Request repairs, painting, fence work or basement updates for a home or rental in Angus. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Angus is the largest community in Essa Township, in Simcoe County, west of Barrie and beside Canadian Forces Base Borden. Some families arrive or leave with a posting, so repairs may need to fit around a moving date.",
+      "Common requests include wall patches, painting, fence and gate repairs, basement work and mounting shelves or TVs. Send the list, photos and your address, plus your closing or moving date if you have one. A service provider reviews the request and confirms coverage and scope before any work is booked. For permits, confirm with the Township of Essa."
+    ],
+    "localHeading": "Common jobs around Angus homes",
+    "local": [
+      {
+        "title": "Before and after a move",
+        "body": "Sellers often need holes patched, trim touched up and doors adjusted before photos. Buyers often want paint and mounting done before the boxes arrive. Put your dates at the top of the request."
+      },
+      {
+        "title": "Newer subdivisions",
+        "body": "New houses settle in the first few years. Nail pops, small drywall cracks, sticking doors and gaps in caulking are common. Check your builder warranty first, then send photos of what is left."
+      },
+      {
+        "title": "Basements and backyards",
+        "body": "Unfinished basements and bare yards are common projects after a move. Describe the size, what is there now and how you want to use the space. Finished basements usually need a permit."
+      }
+    ],
+    "popular": [
+      "drywall-repair",
+      "painting",
+      "fence-repair",
+      "basement-renovation",
+      "tv-mounting",
+      "tenant-placement"
+    ],
+    "faqs": [
+      {
+        "q": "Can I request work before I move to Angus?",
+        "a": "Yes. Send the address, your possession date, photos from the listing or a visit, and the list of jobs. The service provider reviews the timing and tells you what is possible."
+      },
+      {
+        "q": "Are other parts of Essa Township included?",
+        "a": "Requests are welcome from Angus and nearby parts of Essa Township, such as Baxter, Utopia and Thornton. A service provider confirms coverage for your address before anything is booked."
+      },
+      {
+        "q": "Can I get help preparing a house for sale?",
+        "a": "Yes. List each room with the patches, paint, trim or hardware it needs, and add the date your listing goes up. The service provider reviews the full list and confirms the scope with you."
+      }
+    ],
+    "nearby": [
+      "barrie",
+      "new-tecumseth",
+      "creemore"
+    ],
+    "formHeading": "Request a quote for your Angus project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   },
   {
@@ -793,6 +852,7 @@
     ],
     "nearby": [
       "barrie",
+      "angus",
       "innisfil"
     ],
     "formHeading": "Request a quote for your New Tecumseth project.",
