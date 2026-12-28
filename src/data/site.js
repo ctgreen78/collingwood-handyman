@@ -114,8 +114,7 @@ export const serviceGroups = [
   },
 ];
 
-// Area pages on the live site. Cottage Country is named on the live home page
-// but has no page yet (decide in the full rollout). Elmvale page added 2026-11-28.
+// Area pages on the live site. A third value of 'region' keeps an area that is not a town out of the City list in schema.js.
 export const areas = [
   ['Collingwood', '/service-areas/collingwood'],
   ['The Blue Mountains', '/service-areas/the-blue-mountains'],
@@ -133,6 +132,7 @@ export const areas = [
   ['Orillia', '/service-areas/orillia'],
   ['New Tecumseth', '/service-areas/new-tecumseth'],
   ['Oro-Medonte', '/service-areas/oro-medonte'],
+  ['Cottage Country', '/service-areas/cottage-country', 'region'],
 ];
 
 // Towns named in the home page band (mockup A).

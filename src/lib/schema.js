@@ -56,7 +56,7 @@ export function service({ name, path, description, area = 'Collingwood' }) {
     serviceType: name,
     url: `${site.url}${path}`,
     description,
-    areaServed: areas.map(([n]) => ({ '@type': 'City', name: `${n}, ON` })),
+    areaServed: areas.filter(([, , kind]) => kind !== 'region').map(([n]) => ({ '@type': 'City', name: `${n}, ON` })),
     broker: { '@id': ORG_ID },
   };
 }

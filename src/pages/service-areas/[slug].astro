@@ -57,7 +57,7 @@ const popular = a.popular.map((slug) => ({ slug, s: serviceBySlug[slug] })).filt
   {a.nearby?.length > 0 && (
     <section class="section nearby">
       <div class="wrap nearby__in">
-        <h2>Nearby towns</h2>
+        <h2>Nearby areas</h2>
         <ul>{a.nearby.filter((n) => areaBySlug[n]).map((n) => <li><a href={`/service-areas/${n}`}>{areaBySlug[n].name}</a></li>)}</ul>
       </div>
     </section>

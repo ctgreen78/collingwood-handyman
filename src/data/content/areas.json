@@ -110,7 +110,8 @@
       "collingwood",
       "meaford",
       "owen-sound",
-      "wasaga-beach"
+      "wasaga-beach",
+      "cottage-country"
     ],
     "formHeading": "Request a quote for your Blue Mountains project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -167,7 +168,8 @@
     "nearby": [
       "the-blue-mountains",
       "owen-sound",
-      "collingwood"
+      "collingwood",
+      "cottage-country"
     ],
     "formHeading": "Request a quote for your Meaford project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -282,7 +284,8 @@
       "collingwood",
       "stayner",
       "elmvale",
-      "midland"
+      "midland",
+      "cottage-country"
     ],
     "formHeading": "Request a quote for your Wasaga Beach project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -511,7 +514,8 @@
     "nearby": [
       "penetanguishene",
       "wasaga-beach",
-      "orillia"
+      "orillia",
+      "cottage-country"
     ],
     "formHeading": "Request a quote for your Midland project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -567,7 +571,8 @@
     ],
     "nearby": [
       "midland",
-      "wasaga-beach"
+      "wasaga-beach",
+      "cottage-country"
     ],
     "formHeading": "Request a quote for your Penetanguishene project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -796,7 +801,8 @@
     "nearby": [
       "oro-medonte",
       "barrie",
-      "midland"
+      "midland",
+      "cottage-country"
     ],
     "formHeading": "Request a quote for your Orillia project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -912,6 +918,65 @@
       "barrie"
     ],
     "formHeading": "Request a quote for your Oro-Medonte project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
+    "slug": "cottage-country",
+    "name": "Cottage Country",
+    "seoTitle": "Cottage Country Handyman, Georgian Bay | Collingwood Handyman",
+    "seoDescription": "Request a quote for repairs on a southern Georgian Bay cottage. Decks, stairs, screens, painting and leaks from Meaford to Tiny Township. Call 249-402-7614.",
+    "eyebrow": "Southern Georgian Bay",
+    "h1": "Handyman services in cottage country.",
+    "sub": "Request repairs, painting or deck work for a cottage around southern Georgian Bay. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Cottages on this side of Georgian Bay run from the Meaford and Blue Mountains shoreline, past Wasaga Beach, and up to Tiny and Tay townships near Midland and Penetanguishene. More sit around Orillia and Oro-Medonte, near Lake Simcoe and Lake Couchiching.",
+      "Common requests include deck and stair repairs, torn screens, sticking windows, peeling paint, and drywall damage from an old leak. Send the 911 number or address, photos and the full list. Mention seasonal roads and steep or narrow driveways too. A service provider reviews the request and confirms coverage and scope before any work is booked. Permit rules change by township, and shoreline work may need extra approval, so check with your township first."
+    ],
+    "localHeading": "Common jobs around Georgian Bay cottages",
+    "local": [
+      {
+        "title": "Decks, stairs and paths to the water",
+        "body": "Shoreline stairs and decks take wind, sand and snow. Describe loose treads, soft boards or wobbly railings and add photos from the top and bottom."
+      },
+      {
+        "title": "Screens, windows and doors",
+        "body": "Frost can shift a building over the winter. Torn screens, stuck sliders, doors that no longer latch and gaps that let mice in are easy to group into one request."
+      },
+      {
+        "title": "Older cottages with add-ons",
+        "body": "Many cottages grew one room at a time. Uneven floors, mixed materials and past repairs change how a job is done, so send wide photos as well as close ones. Structural problems may need a contractor or engineer."
+      }
+    ],
+    "popular": [
+      "deck-repair",
+      "cottage-maintenance",
+      "cottage-open",
+      "cottage-closing",
+      "carpentry",
+      "painting"
+    ],
+    "faqs": [
+      {
+        "q": "Which cottage areas are included?",
+        "a": "Requests are welcome from the southern Georgian Bay shoreline, including Meaford, The Blue Mountains, Wasaga Beach, Tiny and Tay, plus the Orillia and Oro-Medonte lakes. A service provider confirms coverage for your address. For a cottage farther north, call 249-402-7614 before you send the list."
+      },
+      {
+        "q": "My cottage is on a seasonal road. What should I mention?",
+        "a": "Say which months the road is open or plowed, where a truck can park and how far materials need to be carried. The service provider uses those details to plan the visit and the quote."
+      },
+      {
+        "q": "Can several cottages on the same road send requests together?",
+        "a": "Yes. Each owner should send a separate request with their own list and photos, and mention the neighbours. The service provider can then see if the visits fit together."
+      }
+    ],
+    "nearby": [
+      "the-blue-mountains",
+      "wasaga-beach",
+      "midland",
+      "penetanguishene",
+      "orillia"
+    ],
+    "formHeading": "Request a quote for your cottage project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   }
 ]
