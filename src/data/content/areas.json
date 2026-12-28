@@ -51,7 +51,8 @@
     "nearby": [
       "the-blue-mountains",
       "wasaga-beach",
-      "stayner"
+      "stayner",
+      "creemore"
     ],
     "formHeading": "Request a quote for your Collingwood project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
@@ -107,6 +108,7 @@
     ],
     "nearby": [
       "collingwood",
+      "meaford",
       "owen-sound",
       "wasaga-beach"
     ],
@@ -114,10 +116,67 @@
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   },
   {
+    "slug": "meaford",
+    "name": "Meaford",
+    "seoTitle": "Handyman in Meaford, ON | Collingwood Handyman",
+    "seoDescription": "Request a quote for home repairs, painting, decks, fences and cottage upkeep in Meaford and the rural area around it. Call 249-402-7614.",
+    "eyebrow": "Meaford and Grey County",
+    "h1": "Handyman services in Meaford.",
+    "sub": "Request repairs, painting or seasonal upkeep for a home, cottage or rural property in Meaford. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Meaford sits on Georgian Bay in Grey County, on Highway 26 between Thornbury and Owen Sound. The municipality takes in the town and harbour, plus a wide rural area of farms, country homes and shoreline properties.",
+      "Common requests include painting, deck and step repairs, fence work, drywall patches and checks before winter. Send the list, photos and your address, and say if the job is in town, on the shoreline or on a rural road. A service provider reviews the request and confirms coverage and scope before any work is booked. For permits, confirm with the Municipality of Meaford."
+    ],
+    "localHeading": "Common jobs around Meaford homes",
+    "local": [
+      {
+        "title": "Homes in town",
+        "body": "Older houses near the harbour and downtown often need trim repairs, door adjustments, plaster or drywall patches and fresh paint. List each room and add photos of the worst spots."
+      },
+      {
+        "title": "Shoreline cottages",
+        "body": "Wind and moisture off the bay wear on paint, caulking, decks and stairs. Describe what is peeling, soft or loose. If you are away, explain how a service provider can get in."
+      },
+      {
+        "title": "Farm and country properties",
+        "body": "Fences, gates, sheds and porches wear faster on open rural lots. Note the length of fence or the size of the building and send photos. Structural problems may need a contractor or engineer."
+      }
+    ],
+    "popular": [
+      "home-repair",
+      "painting",
+      "deck-repair",
+      "fence-repair",
+      "cottage-maintenance",
+      "drywall-repair"
+    ],
+    "faqs": [
+      {
+        "q": "Are rural addresses outside the town of Meaford included?",
+        "a": "Requests are welcome from the town and from rural and shoreline addresses across the municipality. A service provider confirms coverage for your address before anything is booked."
+      },
+      {
+        "q": "Can I request work on a Meaford cottage while I am away?",
+        "a": "Yes. Send photos, the list of jobs and how access works, such as a lockbox or a neighbour with a key. Add a phone number where you can be reached."
+      },
+      {
+        "q": "What should I send with a deck or step repair request?",
+        "a": "Add photos from a few angles, the rough size and what feels loose or soft. Mention the height off the ground too. The service provider reviews the details and confirms the scope with you."
+      }
+    ],
+    "nearby": [
+      "the-blue-mountains",
+      "owen-sound",
+      "collingwood"
+    ],
+    "formHeading": "Request a quote for your Meaford project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
     "slug": "owen-sound",
     "name": "Owen Sound",
     "seoTitle": "Handyman in Owen Sound, ON | Collingwood Handyman",
-    "seoDescription": "Request a quote for home repairs, painting, decks and seasonal upkeep in Owen Sound, Georgian Bluffs and Meaford. Call 249-402-7614.",
+    "seoDescription": "Request a quote for home repairs, painting, decks and seasonal upkeep in Owen Sound and nearby Georgian Bluffs. Call 249-402-7614.",
     "eyebrow": "Owen Sound and Grey County",
     "h1": "Handyman services in Owen&nbsp;Sound.",
     "sub": "Request repairs, painting or seasonal upkeep for a home, rental or cottage in Owen Sound. A service provider reviews your details and confirms coverage.",
@@ -150,8 +209,8 @@
     ],
     "faqs": [
       {
-        "q": "Are Georgian Bluffs and Meaford included?",
-        "a": "Requests are welcome from Owen Sound, Georgian Bluffs, Meaford and nearby communities. A service provider confirms coverage for your address before anything is booked."
+        "q": "Is Georgian Bluffs included?",
+        "a": "Requests are welcome from Owen Sound, Georgian Bluffs and nearby communities. A service provider confirms coverage for your address before anything is booked."
       },
       {
         "q": "Can I send one request for several small jobs?",
@@ -163,6 +222,7 @@
       }
     ],
     "nearby": [
+      "meaford",
       "the-blue-mountains",
       "collingwood"
     ],
@@ -278,9 +338,67 @@
     ],
     "nearby": [
       "collingwood",
+      "creemore",
       "wasaga-beach"
     ],
     "formHeading": "Request a quote for your Stayner project.",
+    "formSub": "Describe the job. A service provider reviews your request and contacts you."
+  },
+  {
+    "slug": "creemore",
+    "name": "Creemore",
+    "seoTitle": "Handyman in Creemore, ON | Collingwood Handyman",
+    "seoDescription": "Request a quote for older home repairs, carpentry, painting and rural property upkeep in Creemore and south Clearview. Call 249-402-7614.",
+    "eyebrow": "Creemore and south Clearview",
+    "h1": "Handyman services in Creemore.",
+    "sub": "Request repairs, carpentry, painting or upkeep for a village home, country house or weekend place in Creemore. A service provider reviews your details and confirms coverage.",
+    "intro": [
+      "Creemore is a village in Clearview Township, about 20 minutes south of Collingwood at the edge of the Niagara Escarpment. Many houses in the village are older, and the hills around it hold farms, country homes and weekend places.",
+      "Common requests include trim and door repairs, plaster and drywall patches, painting, porch work and property checks. Send the list, photos and your address. A service provider reviews the request and confirms the scope before any work is booked. For permits, confirm with Clearview Township. Some properties near the escarpment also need approval from the Niagara Escarpment Commission for outside work, so ask before you plan an addition or a new building."
+    ],
+    "localHeading": "Common jobs around Creemore homes",
+    "local": [
+      {
+        "title": "Older village houses",
+        "body": "Older homes come with uneven floors, sticking doors, cracked plaster and worn trim. Describe the age of the house if you know it, and send close photos of any trim or moulding you want matched."
+      },
+      {
+        "title": "Porches and exterior wood",
+        "body": "Porch boards, railings, window sills and steps rot where water sits. Describe what is soft, loose or peeling and add photos. Structural problems may need a contractor or engineer."
+      },
+      {
+        "title": "Country homes and weekend places",
+        "body": "Owners who are away during the week can send one list for the whole property. Include access details, a phone number and any dates when someone will be there."
+      }
+    ],
+    "popular": [
+      "home-repair",
+      "carpentry",
+      "painting",
+      "drywall-repair",
+      "deck-repair",
+      "property-maintenance"
+    ],
+    "faqs": [
+      {
+        "q": "Are country addresses around Creemore included?",
+        "a": "Requests are welcome from the village and from rural addresses in the south part of Clearview Township. A service provider confirms coverage for your address before anything is booked."
+      },
+      {
+        "q": "Can I ask for trim or moulding to match an older house?",
+        "a": "Yes. Send photos of the existing trim, its height and width, and how much is missing or damaged. The service provider can tell you what is possible once they review the details."
+      },
+      {
+        "q": "My house was built decades ago. What should I mention?",
+        "a": "Share the age of the house if you know it, plus any past repairs. Older paint, plaster and insulation can contain lead or asbestos, so mention the age before anyone sands, cuts or removes material."
+      }
+    ],
+    "nearby": [
+      "stayner",
+      "collingwood",
+      "wasaga-beach"
+    ],
+    "formHeading": "Request a quote for your Creemore project.",
     "formSub": "Describe the job. A service provider reviews your request and contacts you."
   },
   {
