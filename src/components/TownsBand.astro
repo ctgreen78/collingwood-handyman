@@ -1,7 +1,10 @@
 ---
 // Navy band. Home: slogan + town list. Inner pages: one line + link to service areas.
 import Icon from './Icon.astro';
-import { bandTowns } from '../data/site.js';
+import { bandTowns, areas } from '../data/site.js';
+const hrefs = Object.fromEntries(areas);
+// The page a visitor is on stays plain text.
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
 const { heading, towns = true } = Astro.props;
 ---
 <section class="tb" aria-label="Service area">
@@ -11,7 +14,7 @@ const { heading, towns = true } = Astro.props;
       <p class="tb__note">Coverage is confirmed for your address.</p>
     </div>
     <div class="tb__side">
-      {towns && <ul>{bandTowns.map((t) => <li>{t}</li>)}</ul>}
+      {towns && <ul>{bandTowns.map((t) => <li>{hrefs[t] && hrefs[t] !== here ? <a href={hrefs[t]}>{t}</a> : t}</li>)}</ul>}
       <a class="tb__link" href="/service-areas">{towns ? 'Explore Service Areas' : 'View Service Areas'} <Icon name="arrow-right" size={18} stroke={2.25} /></a>
     </div>
   </div>
@@ -24,6 +27,8 @@ const { heading, towns = true } = Astro.props;
   .tb__note { margin: 1rem 0 0; }
   .tb__side { padding-left: 3rem; border-left: 2px solid var(--teal-bright); }
   .tb ul { list-style: none; padding: 0; margin: 0 0 0.9rem; display: grid; gap: 0.15rem; font-size: 1rem; }
+  .tb li a { display: inline-block; padding-block: 0.1rem; color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.45); text-underline-offset: 4px; }
+  .tb li a:hover { text-decoration-color: currentColor; }
   .tb__link { display: inline-flex; align-items: center; gap: 0.4rem; color: #7fd0e6; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
   .tb__link:hover { color: #fff; }
   @media (max-width: 760px) {
