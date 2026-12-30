@@ -79,6 +79,31 @@ function buildEmail(lead, when) {
   return { html, text };
 }
 
+// Emailit takes 2 emails a second for the whole account (all our sites share it) and answers 429 above that.
+// Wait and try again, up to 4 tries. The Idempotency-Key stops a retry from delivering the same email twice.
+const TRIES = 4;
+const RETRY = [409, 429, 500, 502, 503, 504];
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+async function sendEmail(env, payload) {
+  const headers = {
+    Authorization: `Bearer ${env.EMAILIT_API_KEY}`,
+    'Content-Type': 'application/json',
+    'Idempotency-Key': crypto.randomUUID(),
+  };
+  const body = JSON.stringify(payload);
+  for (let attempt = 1; ; attempt++) {
+    let res, failure;
+    try { res = await fetch(EMAILIT_URL, { method: 'POST', headers, body }); } catch (e) { failure = e; }
+    if (res && !RETRY.includes(res.status)) return res;
+    const asked = Number(res?.headers.get('retry-after')) || 0; // seconds. Very long = the daily limit, no point waiting.
+    if (attempt === TRIES || asked > 5) {
+      if (failure) throw failure;
+      return res;
+    }
+    await pause(Math.max(asked, 1) * 1000 + Math.random() * 400);
+  }
+}
+
 // Settings can pick up stray spaces or line breaks when pasted, so trim them all.
 function settings(env) {
   const t = (v) => (typeof v === 'string' ? v.trim() : v);
@@ -137,11 +162,7 @@ export async function onRequestPost({ request, env: rawEnv }) {
   if (env.LEAD_BCC) payload.bcc = env.LEAD_BCC;
 
   try {
-    const r = await fetch(EMAILIT_URL, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.EMAILIT_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    const r = await sendEmail(env, payload);
     if (!r.ok) return reply(request, false, { ok: false, error: 'send_failed', status: r.status }, 502);
     return reply(request, true, { ok: true, sent: true });
   } catch {
