@@ -7,12 +7,53 @@
 //   LEAD_TO           Who receives leads, e.g. "info@collingwoodhandyman.ca" (comma-separate for several).
 //   LEAD_FROM         Sender on a domain verified in Emailit, e.g. "Collingwood Handyman <leads@collingwoodhandyman.ca>".
 //   LEAD_BCC          Optional copy to a second address.
-//   TURNSTILE_SECRET  Optional. When set, a valid Cloudflare Turnstile token is required.
+//   TURNSTILE_SECRET  Optional. When set, a valid Cloudflare Turnstile token is required. Publish the site key
+//                     (src/data/site.js, turnstileSiteKey) first, or the form stops working.
+//
+// Spam checks (2026-12-31, from harrison-dentures): bot trap field, same-site posts only, page script and time check,
+// real North American phone number, limit per visitor, Turnstile. Sales pitches are never dropped: they arrive marked
+// [Possible spam], in case one is a real customer. A POST without an Origin answers bot_check on or off.
 //
 // Privacy: lead details are only placed in the email. Nothing is logged or stored here.
 
 const EMAILIT_URL = 'https://api.emailit.com/v2/emails';
 const MAX = { name: 100, phone: 40, town: 100, email: 200, service: 100, details: 4000, source_page: 300 };
+
+const RATE = { max: 5, windowMs: 60 * 60 * 1000 }; // emails per visitor IP, per server instance
+const MIN_MS = 3000; // nobody fills in the form faster than this
+
+const hits = new Map();
+function limited(ip) {
+  if (!ip) return false;
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter((t) => now - t < RATE.windowMs);
+  if (list.length >= RATE.max) return true;
+  list.push(now);
+  if (hits.size > 5000) hits.clear();
+  hits.set(ip, list);
+  return false;
+}
+
+const LINK = /https?:|www\.|\[url|<\/?a\b|\b[a-z0-9-]+\.(com|net|org|info|biz|io|co|ru|cn|xyz|top|shop|store|online|site|website|link|click|club|live|pro|agency|icu|vip|ly|me)\b/i;
+const hasLink = (s) => LINK.test(s.replace(/[^\s@]+@[^\s@]+/g, ' '));
+
+// 10 digits, or 11 starting with 1. Area code and exchange never start with 0 or 1. An extension is allowed.
+function phoneOk(phone) {
+  const digits = phone.replace(/\s*(x|ext\.?|extension)\s*\d+\s*$/i, '').replace(/\D/g, '');
+  return /^1?[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+}
+
+// Two or more signs of a sales pitch, or a name of random letters. A web link counts as one sign only,
+// because customers paste product links.
+const PITCH = [/\bseo\b|search engine/i, /back ?links?|guest post/i, /(rank|first page|page one|top) (on|of|in) google|google rank/i,
+  /web ?(site)? ?(re)?design|redesign/i, /digital marketing|marketing (agency|services|company)|lead generation/i,
+  /more (traffic|leads|customers|clients)|website traffic/i, /crypto|bitcoin|casino|forex/i, /business loan|working capital|merchant cash/i,
+  /virtual assistant|outsourc|offshore/i, /free (audit|proposal)/i, /your (website|site|business|company)\b/i, /unsubscribe|opt[- ]?out/i];
+function looksLikeSpam(lead) {
+  const signs = PITCH.filter((re) => re.test(lead.details)).length + (hasLink(lead.details) ? 1 : 0);
+  const randomName = /^\S{10,}$/.test(lead.name) && (lead.name.match(/[a-z][A-Z]/g) || []).length >= 4;
+  return signs >= 2 || randomName;
+}
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -38,16 +79,24 @@ async function readForm(request) {
   return Object.fromEntries(fd.entries());
 }
 
-async function turnstileOk(env, token, ip) {
-  if (!env.TURNSTILE_SECRET) return true;
-  if (!token) return false;
+// Returns '' when the visitor passes, or the error to answer with.
+async function turnstileError(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return '';
+  if (!token) return 'verification_failed';
   const body = new FormData();
   body.append('secret', env.TURNSTILE_SECRET);
   body.append('response', token);
   if (ip) body.append('remoteip', ip);
-  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+  // If Cloudflare's check itself is down, let the visitor through. The other checks still apply.
+  let r;
+  try { r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body }); } catch { return ''; }
+  if (r.status >= 500) return '';
   const data = await r.json().catch(() => ({}));
-  return data.success === true;
+  if (data.success === true) return '';
+  // Our own key is wrong or was replaced: that must not cost us a customer. Real tokens are long, so a short
+  // one is still refused, and posting a short one shows which case it is (bad_secret = fix TURNSTILE_SECRET).
+  if ((data['error-codes'] || []).some((c) => /-input-secret$/.test(c))) return token.length > 100 ? '' : 'bad_secret';
+  return 'verification_failed';
 }
 
 function buildEmail(lead, when) {
@@ -119,6 +168,10 @@ function settings(env) {
 
 export async function onRequestPost({ request, env: rawEnv }) {
   const env = settings(rawEnv);
+  // Same-site browsers only. Browsers always send Origin with a form post.
+  if (request.headers.get('Origin') !== new URL(request.url).origin) {
+    return json({ ok: false, error: 'origin', bot_check: env.TURNSTILE_SECRET ? 'on' : 'off' }, 403);
+  }
   let raw;
   try { raw = await readForm(request); } catch { return reply(request, false, { ok: false, error: 'bad_request' }, 400); }
 
@@ -129,14 +182,17 @@ export async function onRequestPost({ request, env: rawEnv }) {
   // Only accept a site path like /services/deck-repair as the source page.
   if (!/^\/[a-z0-9\-\/]*$/i.test(lead.source_page)) lead.source_page = '/';
   const missing = ['name', 'phone', 'town', 'details'].filter((k) => !lead[k]);
-  if ((lead.phone.match(/\d/g) || []).length < 10) missing.push('phone');
+  if (!phoneOk(lead.phone)) missing.push('phone');
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) missing.push('email');
   if (missing.length) return reply(request, false, { ok: false, error: 'invalid', fields: [...new Set(missing)] }, 422);
 
+  // The page script adds how long the visitor spent on the page. Bots post without it, or within a second or two.
+  if (!(Number(raw.spent_ms) >= MIN_MS)) return reply(request, false, { ok: false, error: 'too_fast' }, 403);
+  if (hasLink(lead.name)) return reply(request, false, { ok: false, error: 'invalid', fields: ['name'] }, 422);
+
   const ip = request.headers.get('CF-Connecting-IP');
-  if (!(await turnstileOk(env, clean(raw['cf-turnstile-response'], 2048), ip))) {
-    return reply(request, false, { ok: false, error: 'verification_failed' }, 403);
-  }
+  const failed = await turnstileError(env, clean(raw['cf-turnstile-response'], 2048), ip);
+  if (failed) return reply(request, false, { ok: false, error: failed }, 403);
 
   // Switched off: accept the request but send nothing (preview and test links).
   if (env.LEADS_ENABLED !== 'true') return reply(request, true, { ok: true, sent: false, reason: 'leads_disabled' });
@@ -147,12 +203,14 @@ export async function onRequestPost({ request, env: rawEnv }) {
     return reply(request, false, { ok: false, error: 'not_configured', missing: missingSettings }, 503);
   }
 
+  if (limited(ip)) return reply(request, false, { ok: false, error: 'too_many' }, 429);
+
   const when = new Date().toLocaleString('en-CA', { timeZone: 'America/Toronto', dateStyle: 'medium', timeStyle: 'short' });
   const { html, text } = buildEmail(lead, when);
   const payload = {
     from: env.LEAD_FROM,
     to: env.LEAD_TO,
-    subject: `New quote request: ${lead.service || 'Handyman work'} in ${lead.town}`,
+    subject: `${looksLikeSpam(lead) ? '[Possible spam] ' : ''}New quote request: ${lead.service || 'Handyman work'} in ${lead.town}`,
     html,
     text,
     tracking: false,

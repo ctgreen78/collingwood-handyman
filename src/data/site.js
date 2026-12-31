@@ -21,7 +21,7 @@ export const site = {
   preview: false,
   // Live forms: false = the form shows a "Preview only" notice and sends nothing.
   formsLive: true,
-  turnstileSiteKey: null,
+  turnstileSiteKey: '0x4AAAAAAHKwCEe-KRtjRuHF', // Cloudflare Turnstile bot check (2026-12-31). Public key. TURNSTILE_SECRET lives only in Cloudflare.
   showImageCaptions: false,
   // Short label on the hero and "How a request works" photos (design refinements, 2026-12-26). Set to null to hide it.
   imageLabel: 'Illustrative image',
