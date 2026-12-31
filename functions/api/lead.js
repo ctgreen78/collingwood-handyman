@@ -175,8 +175,9 @@ export async function onRequestPost({ request, env: rawEnv }) {
   let raw;
   try { raw = await readForm(request); } catch { return reply(request, false, { ok: false, error: 'bad_request' }, 400); }
 
-  // Honeypot: real visitors never see or fill the "company" field.
-  if (clean(raw.company, 200)) return reply(request, true, { ok: true });
+  // Hidden trap field. Browser autofill sometimes fills it for real people, so a filled trap never drops a request
+  // behind a thank-you page: with Turnstile passed it is sent marked [Possible spam], without Turnstile it is refused.
+  const trapped = !!clean(raw.hp_extra || raw.company, 200);
 
   const lead = Object.fromEntries(Object.entries(MAX).map(([k, max]) => [k, clean(raw[k], max)]));
   // Only accept a site path like /services/deck-repair as the source page.
@@ -193,6 +194,7 @@ export async function onRequestPost({ request, env: rawEnv }) {
   const ip = request.headers.get('CF-Connecting-IP');
   const failed = await turnstileError(env, clean(raw['cf-turnstile-response'], 2048), ip);
   if (failed) return reply(request, false, { ok: false, error: failed }, 403);
+  if (trapped && !env.TURNSTILE_SECRET) return reply(request, false, { ok: false, error: 'verification_failed' }, 403);
 
   // Switched off: accept the request but send nothing (preview and test links).
   if (env.LEADS_ENABLED !== 'true') return reply(request, true, { ok: true, sent: false, reason: 'leads_disabled' });
@@ -210,7 +212,7 @@ export async function onRequestPost({ request, env: rawEnv }) {
   const payload = {
     from: env.LEAD_FROM,
     to: env.LEAD_TO,
-    subject: `${looksLikeSpam(lead) ? '[Possible spam] ' : ''}New quote request: ${lead.service || 'Handyman work'} in ${lead.town}`,
+    subject: `${trapped || looksLikeSpam(lead) ? '[Possible spam] ' : ''}New quote request: ${lead.service || 'Handyman work'} in ${lead.town}`,
     html,
     text,
     tracking: false,
